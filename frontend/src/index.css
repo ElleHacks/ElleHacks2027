@@ -17,8 +17,9 @@
       cover no-repeat;
   }
 
-  body:has(.application-page) {
-    background: #c4e5fe;
+  body:has(.application),
+  body:has(.admin) {
+    background: #fff;
   }
 
   /* Leaves room for the fixed nav bar */

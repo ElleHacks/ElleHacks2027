@@ -1,11 +1,11 @@
 import { Outlet } from "react-router-dom";
 import NavBar from "./NavBar/NavBar";
 
-// `bare` pages (like the application form) draw their own full-width background
-function Layout({ bare = false, hideNav = false }) {
+// `bare` pages draw their own full-width background; `compactNav` keeps only the logo and auth action.
+function Layout({ bare = false, hideNav = false, compactNav = false }) {
   return (
     <>
-      {!hideNav && <NavBar />}
+      {!hideNav && <NavBar compact={compactNav} />}
       <main className={bare ? undefined : "page"}>
         <Outlet />
       </main>
