@@ -56,13 +56,17 @@ function NavBar({ compact = false }) {
     return (
       <header className="pointer-events-none fixed top-0 left-0 z-[100] box-border flex w-full justify-center px-5 pt-[1.15rem]">
         <nav
-          className="pointer-events-auto flex w-full max-w-[68rem] items-center justify-between rounded-full bg-[#131c34] px-5 py-3 sm:px-8"
+          className="pointer-events-auto flex w-full max-w-[68rem] items-center justify-between"
           aria-label="Page"
         >
-          <img src={logo} alt="ElleHacks logo" className="h-12 w-12 shrink-0 object-contain" />
-          {authButton(
-            "flex min-h-11 min-w-32 items-center justify-center rounded-full bg-[#c4ecfd] px-6 py-2 font-[inherit] text-base font-semibold leading-none text-black hover:bg-[#cfc6e9]",
-          )}
+          <div className="rounded-full bg-[#131c34] p-2">
+            <img src={logo} alt="ElleHacks logo" className="h-12 w-12 shrink-0 object-contain" />
+          </div>
+          <div className="rounded-full bg-[#131c34] p-2">
+            {authButton(
+              "flex min-h-11 min-w-32 items-center justify-center rounded-full bg-[#c4ecfd] px-6 py-2 font-[inherit] text-base font-semibold leading-none text-black hover:bg-[#cfc6e9]",
+            )}
+          </div>
         </nav>
       </header>
     );

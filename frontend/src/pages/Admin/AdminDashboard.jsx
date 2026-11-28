@@ -258,33 +258,6 @@ function AdminDashboard() {
           </button>
         </fieldset>
 
-        <fieldset className="workshop-interest">
-          <legend>Workshop interest</legend>
-          <p className="workshop-interest-note">
-            How many of the {workshopApplicants} applicant{workshopApplicants === 1 ? "" : "s"} matching the other
-            filters picked each topic. Select a topic to filter the table by it.
-          </p>
-          <ul>
-            {workshopTopics.map(({ topic, count, label }) => (
-              <li key={topic}>
-                <button
-                  type="button"
-                  aria-pressed={filters.workshop === topic}
-                  onClick={() => changeFilter("workshop", filters.workshop === topic ? "" : topic)}
-                >
-                  <span className="workshop-interest-label">{label}</span>
-                  <span className="workshop-interest-bar" aria-hidden="true">
-                    <span style={{ width: `${(count / topWorkshopCount) * 100}%` }} />
-                  </span>
-                  <span className="workshop-interest-count">
-                    {count}
-                    {workshopApplicants > 0 && ` (${Math.round((count / workshopApplicants) * 100)}%)`}
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </fieldset>
 
         {error && <p className="error">{error}</p>}
         {loading ? (
@@ -329,6 +302,33 @@ function AdminDashboard() {
             </table>
           </div>
         )}
+        <fieldset className="workshop-interest">
+          <legend>Workshop interest</legend>
+          <p className="workshop-interest-note">
+            How many of the {workshopApplicants} applicant{workshopApplicants === 1 ? "" : "s"} matching the other
+            filters picked each topic? Select a topic to filter the table by it.
+          </p>
+          <ul>
+            {workshopTopics.map(({ topic, count, label }) => (
+              <li key={topic}>
+                <button
+                  type="button"
+                  aria-pressed={filters.workshop === topic}
+                  onClick={() => changeFilter("workshop", filters.workshop === topic ? "" : topic)}
+                >
+                  <span className="workshop-interest-label">{label}</span>
+                  <span className="workshop-interest-bar" aria-hidden="true">
+                    <span style={{ width: `${(count / topWorkshopCount) * 100}%` }} />
+                  </span>
+                  <span className="workshop-interest-count">
+                    {count}
+                    {workshopApplicants > 0 && ` (${Math.round((count / workshopApplicants) * 100)}%)`}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </fieldset>
       </section>
     </div>
   );

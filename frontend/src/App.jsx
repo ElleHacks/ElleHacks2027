@@ -53,13 +53,13 @@ function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<HomeRedirect />} />
+      </Route>
+      <Route element={<Layout compactNav />}>
         <Route path="signin" element={<SignIn />} />
         <Route path="signup" element={<SignUp />} />
         <Route path="forgot-password" element={<ForgotPassword />} />
         <Route path="reset-password" element={<ResetPassword />} />
         <Route path="verify-email" element={<VerifyEmail />} />
-
-        <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
       <Route element={<Layout compactNav />}>
         <Route element={<ProtectedRoute role="admin" />}>
@@ -85,6 +85,7 @@ function App() {
           <Route path="application" element={<MyApplication />} />
         </Route>
       </Route>
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }

@@ -31,7 +31,7 @@ const faqs = [
   },
   {
     question: "When is the last day to sign up?",
-    answer: "Applications will be open closer to the event date. The deadline to apply is TBD.",
+    answer: "Applications are currently open! The deadline to apply is January 4th.",
   },
   {
     question: "Will there be swag?",
