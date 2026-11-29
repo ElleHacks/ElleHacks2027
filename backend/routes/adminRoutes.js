@@ -5,6 +5,7 @@ const Settings = require("../models/settingsModel");
 const { requireAuth, requireAdmin } = require("../middleware/auth");
 const { resumePath } = require("../middleware/upload");
 const { sendMailSafely } = require("../utils/mailer");
+const { ensureAttendee } = require("../services/attendeeService");
 
 const { ADMIN_APPLICATION_STATUSES } = Application;
 
@@ -130,7 +131,7 @@ const findApplication = async (req, res) => {
         res.status(404).json({ message: "Application not found." });
         return null;
     }
-    const application = await Application.findById(req.params.id).populate("user", "email");
+    const application = await Application.findById(req.params.id).populate("user", "firstName lastName email");
     if (!application || !ADMIN_APPLICATION_STATUSES.includes(application.status)) {
         res.status(404).json({ message: "Application not found." });
         return null;
@@ -255,7 +256,14 @@ router.patch("/applications/:id/status", async (req, res) => {
     }
     if (statusChanged || notificationQueued) await application.save();
     if (notificationQueued) queueDecisionNotification(application);
-    res.json({ application, notificationQueued });
+    const attendee = status === "accepted"
+        ? await ensureAttendee(application, application.user)
+        : null;
+    res.json({
+        application,
+        notificationQueued,
+        attendee: attendee ? { userId: attendee.userId, qrCodeId: attendee.qrCodeId } : null
+    });
 });
 
 // Sends (or re-sends) the waitlist or rejection email for the current status.

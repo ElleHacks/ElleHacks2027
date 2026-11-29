@@ -4,7 +4,7 @@
   :root {
     line-height: 1.5;
     color: #1a1a1a;
-    background: #fff;
+    background: #c4e5fe;
   }
 
   * {
@@ -19,7 +19,7 @@
 
   body:has(.application),
   body:has(.admin) {
-    background: #fff;
+    background: #c4e5fe;
   }
 
   /* Leaves room for the fixed nav bar */

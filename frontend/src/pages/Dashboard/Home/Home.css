@@ -46,7 +46,7 @@
   outline-offset: 2px;
 }
 
-.qrPlaceholder {
+.qrCodeDisplay {
   display: grid;
   flex: 0 0 clamp(150px, 18vw, 200px);
   aspect-ratio: 1;
@@ -57,16 +57,10 @@
   text-align: center;
 }
 
-.qrPlaceholder span {
-  display: grid;
-  width: 62%;
-  height: 62%;
-  place-content: center;
-  border: 9px solid #10172d;
-  border-radius: 4px;
-  font-size: clamp(19px, 2.4vw, 26px);
-  font-weight: 700;
-  line-height: 1.2;
+.qrCodeDisplay svg {
+  display: block;
+  width: 82%;
+  height: 82%;
 }
 
 .checkInDetails {
@@ -109,7 +103,7 @@
     padding: 16px;
   }
 
-  .qrPlaceholder {
+  .qrCodeDisplay {
     flex-basis: auto;
     width: min(100%, 190px);
   }

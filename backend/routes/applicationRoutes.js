@@ -7,6 +7,7 @@ const { requireAuth } = require("../middleware/auth");
 const { uploadResume, resumePath } = require("../middleware/upload");
 const { sanitizeAnswers, validateAnswers } = require("../config/applicationFields");
 const { sendMailSafely } = require("../utils/mailer");
+const { ensureAttendee } = require("../services/attendeeService");
 
 const router = express.Router();
 
@@ -35,6 +36,9 @@ router.get("/me", requireAuth, async (req, res) => {
     const applicantApplication = application
         ? { ...toApplicantView(application), status: application.status === "draft" ? "incomplete" : application.status }
         : { status: "incomplete" };
+    const attendee = applicantApplication.status === "accepted"
+        ? await ensureAttendee(application, req.user)
+        : null;
 
     res.json({
         application: {
@@ -43,6 +47,7 @@ router.get("/me", requireAuth, async (req, res) => {
             lastName: applicantApplication.lastName || req.user.lastName,
             email: applicantApplication.email || req.user.email
         },
+        attendee: attendee ? { userId: attendee.userId, qrCodeId: attendee.qrCodeId } : null,
         window: settings.toPublic()
     });
 });

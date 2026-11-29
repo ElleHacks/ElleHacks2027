@@ -45,6 +45,8 @@ npm run dev
 
 Configure `EMAIL_USER` with the sender Gmail address and `EMAIL_PASSWORD` with its Google App Password. With SMTP configured, applicants receive emails when admins accept, waitlist, or reject an application, and when they submit an application. Without `SMTP_HOST`, emails are printed to the backend console for local development.
 
+Use the same MongoDB cluster URI and set `MONGODB_DB` to the database used by the QR scanner (defaults to `ellehacks`). When an application is accepted, the backend creates one linked attendee record, assigns a 27xxx user ID through the `qrcounters` collection, and makes that ID the scanner-compatible QR code value. The 27xxx range provides IDs from 27001 through 27999.
+
 ## Run the frontend
 
 ```bash

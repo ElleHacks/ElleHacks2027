@@ -72,8 +72,9 @@ function AdminApplication() {
         status,
         notify: notify && EMAIL_DECISION_STATUSES.includes(status),
       }),
-      ({ notificationQueued }) =>
+      ({ notificationQueued, attendee }) =>
         `Status set to ${STATUS_LABELS[status]}.` +
+        (attendee ? ` Attendee check-in pass ready (user ID ${attendee.userId}).` : "") +
         (notificationQueued ? " The decision email has been queued." : ""),
     );
 
