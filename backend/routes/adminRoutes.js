@@ -8,13 +8,15 @@ const { sendMailSafely } = require("../utils/mailer");
 const { ensureAttendee } = require("../services/attendeeService");
 
 const { ADMIN_APPLICATION_STATUSES } = Application;
+const frontendUrl = () => (process.env.CLIENT_URL || "http://localhost:5173").replace(/\/+$/, "");
 
 const DECISION_EMAILS = {
     accepted: {
         subject: "You're in! Welcome to ElleHacks 2027 🎉",
         body:
             "Congratulations! Your application to ElleHacks 2027 has been accepted. " +
-            "Sign in to the ElleHacks portal for next steps and event details."
+            "Sign in to the ElleHacks portal for next steps and event details.\n\n" +
+            `Sign in: ${frontendUrl()}/signin`
     },
     waitlisted: {
         subject: "Your ElleHacks 2027 application status",
