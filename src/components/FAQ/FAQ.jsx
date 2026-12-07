@@ -47,7 +47,8 @@ const initialFaqData = [
     id: '6',
     question: 'When will applications open?',
     answer:
-      'Applications are not open yet. We’ll share application dates and details closer to our scheduled event date. Follow our Instagram for the latest updates and announcements so you don’t miss when applications go live.',
+      // 'Applications are not open yet. We’ll share application dates and details closer to our scheduled event date. Follow our Instagram for the latest updates and announcements so you don’t miss when applications go live.',
+      'Applications are now open! We’ll continue to share updates and details closer to our scheduled event date. Follow our Instagram for the latest updates and announcements.',
   },
   {
     id: '7',

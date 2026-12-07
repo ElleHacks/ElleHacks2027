@@ -121,7 +121,7 @@ function NavBar() {
             </nav>
             <div className="relative flex flex-col items-center">
               <a
-                href="#"
+                href="https://dashboard.ellehacks.com"
                 className="rounded-full bg-[#c4ecfd] px-5 py-2.5 text-sm leading-none font-semibold whitespace-nowrap text-[#1c2744] no-underline transition hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_6px_16px_rgba(196,236,253,0.45)] motion-reduce:hover:translate-y-0"
               >
                 Apply Now
@@ -183,7 +183,7 @@ function NavBar() {
               ))}
             </ul>
             <a
-              href="#"
+              href="https://dashboard.ellehacks.com"
               className="mt-[5.7cqw] inline-block rounded-full bg-[#c4ecfd] px-[5.1cqw] py-[2.3cqw] text-[5.1cqw] leading-none font-semibold text-[#1c2744] no-underline"
               onClick={() => setMenuOpen(false)}
             >

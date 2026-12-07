@@ -93,7 +93,7 @@ function AboutUs() {
             enthusiasts to those taking their first steps in the digital world.
           </p>
           <a
-            href="#"
+            href="https://dashboard.ellehacks.com"
             className="mt-5 inline-block rounded-full bg-[#c4ecfd] px-5 py-3 text-sm leading-none font-semibold text-[#243056] no-underline transition hover:-translate-y-[0.15cqw] hover:scale-105 hover:bg-white hover:shadow-[0_0.5cqw_1.5cqw_rgba(196,236,253,0.4)] motion-reduce:hover:translate-none motion-reduce:hover:scale-100 md:mt-[3cqw] md:px-[1.55cqw] md:py-[1.55cqw] md:text-[1.5cqw]"
           >
             Hack With Us!

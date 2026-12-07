@@ -125,11 +125,11 @@ function Hero() {
           January 29th - 31st, 2027 . In-person event . MLH Official Member
         </p>
         <p style={{ animationDelay: "0.75s" }} className={`m-0 mt-6 text-base leading-normal font-medium text-[#cfc6e9] md:mt-[2.5cqw] md:text-[1.15cqw] md:leading-none ${enter}`}>
-          Interested in Participating? Applications open soon!
+          Interested in Participating? Applications are now open!
         </p>
         <div style={{ animationDelay: "0.9s" }} className={enter}>
           <a
-            href="#"
+            href="https://dashboard.ellehacks.com"
             className="mt-4 inline-block cursor-pointer animate-[cta-pulse_2.6s_ease-out_1.5s_infinite] rounded-full bg-[#c4ecfd] px-6 py-3 text-base leading-none font-semibold text-[#243056] no-underline transition hover:-translate-y-[0.15cqw] hover:scale-105 hover:bg-white motion-reduce:animate-none motion-reduce:hover:translate-none motion-reduce:hover:scale-100 md:mt-[1.15cqw] md:px-[1.55cqw] md:py-[0.55cqw] md:text-[1.05cqw]"
           >
             Hack With Us!
