@@ -361,7 +361,7 @@ function Sponsors() {
           id="sponsors-heading"
           className="relative z-10 m-0 px-4 pt-12 text-center font-['Poppins'] text-3xl font-bold leading-[1.3] text-[#FFEFD8] [text-shadow:0_0.28cqw_0.28cqw_rgba(0,0,0,0.25)] md:absolute md:left-1/2 md:top-[26%] md:-translate-x-1/2 md:whitespace-nowrap md:px-0 md:pt-0 md:text-[3.33cqw]"
         >
-          Last Years Sponsors
+          Meet Our Sponsors
         </Reveal>
 
         <Frame1MobilePager
